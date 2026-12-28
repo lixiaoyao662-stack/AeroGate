@@ -10,6 +10,10 @@ School of Computer Science and Artificial Intelligence, Bohai University, Jinzho
 
 ## Overview
 
+<p align="center">
+  <img src="assets/aerogate_architecture.png" alt="AeroGate Architecture" width="100%">
+</p>
+
 In aerial video anomaly detection, spatial correspondence can either expose ordinary objects in unusual locations (e.g., a vehicle entering a pedestrian zone) or fail under camera motion (e.g., shifting background patches during railway inspection). **AeroGate** addresses this trade-off with two core mechanisms built on a frozen DINOv2 encoder:
 
 1. **Viewpoint-Adaptive Spatial Memory**: Uses the upper tail of patch-matching distances to detect localized anomalies and the ratio of median distances under restricted ($3\times 3$) vs. unrestricted searches over shared normal views to estimate spatial reliability at every frame, dynamically governing global-local memory fusion alongside a lightweight spatial reconstruction branch.
@@ -44,6 +48,8 @@ AeroGate/
 ├── LICENSE
 ├── requirements.txt
 ├── .gitignore
+├── assets/
+│   └── aerogate_architecture.png               # Framework overview diagram
 └── scripts/
     ├── drone_anomaly/
     │   ├── run_paper_dsvcpm_stride1.py         # Multiscale global/local memory + spatial reconstruction
